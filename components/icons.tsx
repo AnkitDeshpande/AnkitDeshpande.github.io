@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-type IconProps = SVGProps<SVGSVGElement>;
+export type IconProps = SVGProps<SVGSVGElement>;
 
 function Icon({ children, ...props }: IconProps) {
   return (
@@ -11,6 +11,8 @@ function Icon({ children, ...props }: IconProps) {
       strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
+      width={16}
+      height={16}
       aria-hidden="true"
       focusable="false"
       {...props}
@@ -148,6 +150,34 @@ export function MessageSquare(props: IconProps) {
     <Icon {...props}>
       <path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.2-4.2A8 8 0 1 1 21 12Z" />
       <path d="M8 12h8M8 9h5" />
+    </Icon>
+  );
+}
+
+export function Database(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+      <path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13" />
+      <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+    </Icon>
+  );
+}
+
+export function Server(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3.5" width="18" height="7" rx="2" />
+      <rect x="3" y="13.5" width="18" height="7" rx="2" />
+      <path d="M7 7h.01M7 17h.01" />
+    </Icon>
+  );
+}
+
+export function Wrench(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M14.5 6.5a4 4 0 0 0-5 5L3 18a2 2 0 0 0 3 3l6.5-6.5a4 4 0 0 0 5-5l-3 3-2.5-2.5 2.5-2.5Z" />
     </Icon>
   );
 }

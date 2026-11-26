@@ -17,8 +17,8 @@ export function ContactSection() {
         id="contact-title"
         marker="05"
         eyebrow="Contact"
-        title="Let’s build something that lasts."
-        description="Backend-heavy projects, product engineering, architecture reviews, or a good system-design argument — I’m open to all of it."
+        title="Let’s build something reliable."
+        description="Tell me what you’re building and where it needs to be dependable."
       />
 
       <div className="contact-grid">
@@ -28,7 +28,7 @@ export function ContactSection() {
               <span className="reason-icon" aria-hidden="true">✓</span>
               <h3 className="reason-title">Great fit</h3>
             </div>
-            <p>Backend services, Java/Spring systems, API design, performance work, e-commerce, booking platforms, and full-stack slices where correctness matters.</p>
+            <p>Backend services, Java and Spring systems, API design, e-commerce, booking platforms, and full-stack slices where correctness matters.</p>
           </article>
           <article className="reason">
             <div className="reason-top">
@@ -57,7 +57,7 @@ export function ContactSection() {
           </a>
         ))}
         <a className="pill-link" href={siteConfig.resumeUrl}>
-          Résumé
+          Resume
           <span className="round-btn"><ArrowUpRight /></span>
         </a>
       </div>

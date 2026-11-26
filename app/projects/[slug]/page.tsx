@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Github, Mail } from "@/components/icons";
+import { ArrowUpRight, Github } from "@/components/icons";
 import { Marker } from "@/components/section-header";
 import { getProject, getProjectSlugs, projects } from "@/lib/projects";
 import { externalLinkProps, siteConfig, socialLinks } from "@/lib/site";
@@ -41,6 +41,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const next = projects[(index + 1) % projects.length];
   const allTech = project.tech.flatMap((group) => group.items);
 
+  const facts = [
+    { label: "Role", value: project.role },
+    { label: "Team", value: project.team },
+    { label: "Category", value: project.category },
+    ...(project.duration ? [{ label: "Timeline", value: project.duration }] : []),
+  ];
+
   const links = [
     project.links.live ? { label: "Live site", href: project.links.live, icon: ArrowUpRight } : null,
     project.links.demo ? { label: "Demo video", href: project.links.demo, icon: ArrowUpRight } : null,
@@ -59,18 +66,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <h1>{project.title}</h1>
             <p className="case-summary">{project.summary}</p>
             <dl className="case-facts">
-              <div>
-                <dt className="label">Role</dt>
-                <dd>{project.role}</dd>
-              </div>
-              <div>
-                <dt className="label">Team</dt>
-                <dd>{project.teamSize === 1 ? "Solo" : `${project.teamSize} people`}</dd>
-              </div>
-              <div>
-                <dt className="label">Timeline</dt>
-                <dd>{project.duration}</dd>
-              </div>
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="label">{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
             </dl>
             <div className="case-actions">
               {links.map(({ label, href, icon: Icon }) => (
@@ -87,13 +88,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <figure className="case-figure">
           <Image
             src={project.images.hero}
-            alt={`${project.title} interface`}
+            alt={`Technology-themed visual for ${project.title}`}
             width={1600}
             height={900}
             sizes="(max-width: 72rem) 100vw, 72rem"
             priority
           />
-          <figcaption className="label">{project.title} · product view</figcaption>
+          <figcaption className="label">Technology-themed visual · not a product screenshot</figcaption>
         </figure>
 
         <div className="case-grid">
@@ -118,12 +119,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
               </ul>
             </section>
-            {project.architecture ? (
-              <section className="case-section">
-                <h2>Architecture sketch</h2>
-                <pre className="case-architecture">{project.architecture}</pre>
-              </section>
-            ) : null}
           </div>
 
           <aside className="case-sidebar" aria-label="Project details">
@@ -140,10 +135,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <div className="case-side-card">
               <h2 className="label">Quick facts</h2>
-              <p>{allTech.length} technologies used across {project.tech.length} layers.</p>
+              <p>{allTech.length} technologies across {project.tech.length} areas.</p>
               <a className="skill-evidence" href={socialLinks.email} {...externalLinkProps(socialLinks.email)}>
                 Ask me about this project
-                <Mail />
+                <ArrowUpRight className="evidence-arrow" />
               </a>
             </div>
           </aside>

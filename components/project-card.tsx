@@ -22,7 +22,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       >
         <Image
           src={project.images.hero}
-          alt={`${project.title} preview`}
+          alt={`Technology-themed visual for ${project.title}`}
           fill
           sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 33vw"
           priority={index < 3}
@@ -32,7 +32,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <div className="card-body">
         <div className="card-meta">
           <span className="card-index">{String(index + 1).padStart(2, "0")}</span>
-          <span className="label">{project.duration}</span>
+          <span className="label">{project.category}</span>
         </div>
 
         <h3 className="card-title">

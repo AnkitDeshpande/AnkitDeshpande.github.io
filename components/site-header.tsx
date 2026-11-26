@@ -71,7 +71,7 @@ export function SiteHeader() {
               <Mail />
             </a>
             <a className="btn btn-primary header-resume" href={siteConfig.resumeUrl} aria-label="Download resume (PDF)">
-              Résumé
+              Resume
             </a>
             <button
               type="button"

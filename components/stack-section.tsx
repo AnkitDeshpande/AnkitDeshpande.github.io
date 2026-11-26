@@ -1,9 +1,26 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { ArrowUpRight } from "@/components/icons";
+import type { ComponentType, ReactNode } from "react";
+import {
+  ArrowUpRight,
+  Database,
+  GraduationCap,
+  Layers,
+  Server,
+  Wrench,
+  type IconProps,
+} from "@/components/icons";
+import { PublicStats } from "@/components/public-stats";
 import { SectionHeader } from "@/components/section-header";
 import { getSkillCategories, getSkillsByCategory, type SkillEvidence } from "@/lib/skills";
 import { externalLinkProps } from "@/lib/site";
+
+const categoryIcons: Record<string, ComponentType<IconProps>> = {
+  Frontend: Layers,
+  Backend: Server,
+  Data: Database,
+  "Tools & workflow": Wrench,
+  Fundamentals: GraduationCap,
+};
 
 function EvidenceLink({ evidence }: { evidence: SkillEvidence }): ReactNode {
   if (!evidence.url) return <span className="skill-evidence">{evidence.title}</span>;
@@ -12,7 +29,7 @@ function EvidenceLink({ evidence }: { evidence: SkillEvidence }): ReactNode {
     return (
       <Link className="skill-evidence" href={evidence.url}>
         {evidence.title}
-        <ArrowUpRight />
+        <ArrowUpRight className="evidence-arrow" />
       </Link>
     );
   }
@@ -20,7 +37,7 @@ function EvidenceLink({ evidence }: { evidence: SkillEvidence }): ReactNode {
   return (
     <a className="skill-evidence" href={evidence.url} {...externalLinkProps(evidence.url)}>
       {evidence.title}
-      <ArrowUpRight />
+      <ArrowUpRight className="evidence-arrow" />
     </a>
   );
 }
@@ -34,34 +51,44 @@ export function StackSection() {
       <SectionHeader
         id="stack-title"
         marker="04"
-        eyebrow="Stack & evidence"
-        title="Tools I reach for, backed by work I’ve shipped."
-        description="No logo soup. Every skill below is tied to a project, certification, or talk where I actually used it."
+        eyebrow="Stack"
+        title="Tools I’ve used, tied to real work."
+        description="Grouped by frontend, backend, data, tools, and fundamentals — with project evidence where relevant."
       />
 
       <div className="stack-grid">
-        {categories.map((category) => (
-          <article className="skill-group" key={category}>
-            <div className="skill-group-head">
-              <h3 className="skill-group-title">{category}</h3>
-              <p className="skill-group-note">{grouped[category].length} tools in rotation</p>
-            </div>
-            <div className="skill-tags">
-              {grouped[category].map((skill) => (
-                <span className="skill-tag" key={skill.name} title={skill.description}>
-                  {skill.name}
-                  <span className="skill-years">{skill.years}y</span>
-                </span>
-              ))}
-            </div>
-            <div className="skill-group-evidence">
-              {grouped[category].flatMap((skill) => skill.evidence).slice(0, 2).map((evidence) => (
-                <EvidenceLink key={`${evidence.title}-${evidence.url ?? ""}`} evidence={evidence} />
-              ))}
-            </div>
-          </article>
-        ))}
+        {categories.map((category) => {
+          const CategoryIcon = categoryIcons[category] ?? Layers;
+          const categorySkills = grouped[category] ?? [];
+
+          return (
+            <article className="skill-group" key={category}>
+              <div className="skill-group-head">
+                <span className="skill-group-icon" aria-hidden="true"><CategoryIcon /></span>
+                <div>
+                  <h3 className="skill-group-title">{category}</h3>
+                  <p className="skill-group-note">{categorySkills.length} skills</p>
+                </div>
+              </div>
+              <div className="skill-tags">
+                {categorySkills.map((skill) => (
+                  <span className="skill-tag" key={skill.name} title={skill.description}>
+                    {skill.name}
+                    {skill.level ? <span className="skill-years">{skill.level}</span> : null}
+                  </span>
+                ))}
+              </div>
+              <div className="skill-group-evidence">
+                {categorySkills.flatMap((skill) => skill.evidence).slice(0, 2).map((evidence) => (
+                  <EvidenceLink key={`${evidence.title}-${evidence.url ?? ""}`} evidence={evidence} />
+                ))}
+              </div>
+            </article>
+          );
+        })}
       </div>
+
+      <PublicStats />
     </section>
   );
 }

@@ -1,5 +1,4 @@
 export interface SkillEvidence {
-  type: "project" | "certification" | "open-source" | "article" | "talk" | "mentorship";
   title: string;
   url?: string;
   description?: string;
@@ -7,179 +6,160 @@ export interface SkillEvidence {
 
 export interface Skill {
   name: string;
-  category: "Language" | "Framework" | "Database" | "Infrastructure" | "Tooling" | "Practice";
-  proficiency: "Learning" | "Intermediate" | "Advanced" | "Expert";
-  years: number;
+  category: string;
+  level?: string;
+  description: string;
   evidence: SkillEvidence[];
-  description?: string;
 }
+
+const categoryOrder = ["Frontend", "Backend", "Data", "Tools & workflow", "Fundamentals"] as const;
 
 export const skills: Skill[] = [
   {
-    name: "Java",
-    category: "Language",
-    proficiency: "Advanced",
-    years: 4,
-    description: "Core Java, concurrency, streams, JVM tuning, memory management",
+    name: "HTML",
+    category: "Frontend",
+    level: "90%",
+    description: "Markup for the storefronts and booking portals in the portfolio.",
     evidence: [
-      { type: "project", title: "Book My Bus: 10k+ daily transactions", url: "/projects/book-my-bus", description: "High-throughput backend with Spring Boot 3, virtual threads" },
-      { type: "project", title: "Wheel Estate: Rental management system", url: "/projects/wheel-estate", description: "Multi-module Spring Boot app with complex domain logic" },
-      { type: "project", title: "SkyWay Finder: Flight booking system", url: "/projects/skyway-finder", description: "Desktop app with Swing + Hibernate" },
+      { title: "Retro Walk", url: "/projects/retro-walk", description: "Six-day fashion storefront" },
+      { title: "Fusion Wear", url: "/projects/fusion-wear", description: "E-commerce site with user and admin flows" },
+    ],
+  },
+  {
+    name: "CSS",
+    category: "Frontend",
+    level: "90%",
+    description: "Responsive layouts and interface styling for web projects.",
+    evidence: [
+      { title: "E-Basket", url: "/projects/e-basket", description: "Marketplace clone built with a team" },
+      { title: "Book My Bus", url: "/projects/book-my-bus", description: "Booking portal interface" },
+    ],
+  },
+  {
+    name: "JavaScript",
+    category: "Frontend",
+    level: "75%",
+    description: "Client-side behaviour for carts, sorting, validation, and forms.",
+    evidence: [
+      { title: "Retro Walk", url: "/projects/retro-walk", description: "Cart updates and coupon discounts" },
+      { title: "E-Basket", url: "/projects/e-basket", description: "Login, price sorting, and cart flow" },
+    ],
+  },
+  {
+    name: "Java 17",
+    category: "Backend",
+    level: "90%",
+    description: "Primary language across the Java projects in the portfolio.",
+    evidence: [
+      { title: "Book My Bus", url: "/projects/book-my-bus", description: "Bus reservation portal" },
+      { title: "SkyWay Finder", url: "/projects/skyway-finder", description: "Flight booking system" },
+      { title: "Snake and Apple", url: "/projects/snake-and-apple", description: "Desktop arcade game" },
     ],
   },
   {
     name: "Spring Boot",
-    category: "Framework",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Spring Boot 2/3, Spring Security, Data JPA, Cloud, Testing",
+    category: "Backend",
+    level: "90%",
+    description: "Backend framework used with Spring and Hibernate for web applications.",
     evidence: [
-      { type: "project", title: "Book My Bus", url: "/projects/book-my-bus", description: "Microservices-ready modular monolith with 4 services" },
-      { type: "project", title: "Fusion Wear: E-commerce with Spring Security", url: "/projects/fusion-wear", description: "Dual auth (user/admin), method-level security, JWT + sessions" },
-      { type: "talk", title: "Scaling Spring Boot on AWS", url: "https://youtube.com/@ankitdeshpande", description: "Internal tech talk on EC2, RDS, ElastiCache tuning" },
+      { title: "Book My Bus", url: "/projects/book-my-bus", description: "Reservation portal backend" },
     ],
   },
   {
-    name: "TypeScript",
-    category: "Language",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Strict mode, generics, conditional types, inference, React patterns",
+    name: "Hibernate",
+    category: "Backend",
+    level: "80%",
+    description: "Object-relational mapping used with MySQL in Java projects.",
     evidence: [
-      { type: "project", title: "Book My Bus Frontend", url: "/projects/book-my-bus", description: "React 18 + TypeScript + React Query + strict config" },
-      { type: "project", title: "E-Basket Marketplace", url: "/projects/e-basket", description: "Type-safe API layer with Zod schemas" },
+      { title: "Wheel Estate", url: "/projects/wheel-estate", description: "Car rental system" },
+      { title: "SkyWay Finder", url: "/projects/skyway-finder", description: "Flight booking system" },
     ],
   },
   {
-    name: "React",
-    category: "Framework",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Hooks, Suspense, Server Components, React Query, Performance",
+    name: "REST API",
+    category: "Backend",
+    description: "API style listed in the original portfolio tech stack.",
     evidence: [
-      { type: "project", title: "Book My Bus Frontend", url: "/projects/book-my-bus", description: "Real-time seat maps, optimistic updates, cache invalidation" },
-      { type: "project", title: "This Portfolio", url: "/", description: "Next.js 16 App Router, Tailwind v4, CSS-only motion" },
-    ],
-  },
-  {
-    name: "PostgreSQL",
-    category: "Database",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Schema design, indexing, query optimization, partitioning, replication",
-    evidence: [
-      { type: "project", title: "Book My Bus: PostgreSQL on RDS", url: "/projects/book-my-bus", description: "Read replicas, connection pooling, advisory locks" },
-      { type: "project", title: "Wheel Estate: Complex relational model", url: "/projects/wheel-estate", description: "Vehicle hierarchy, pricing rules, booking constraints" },
-    ],
-  },
-  {
-    name: "Redis",
-    category: "Database",
-    proficiency: "Advanced",
-    years: 2,
-    description: "Caching, distributed locks, pub/sub, streams, clustering",
-    evidence: [
-      { type: "project", title: "Book My Bus: Seat locking & caching", url: "/projects/book-my-bus", description: "Distributed locks with Redisson, cache-aside with TTL" },
-      { type: "project", title: "E-Basket: Real-time bidding", url: "/projects/e-basket", description: "Sorted sets for leaderboards, pub/sub for notifications" },
-      { type: "certification", title: "Redis University RU101", url: "https://university.redis.com", description: "Core concepts, data structures, patterns" },
+      { title: "Original portfolio stack", url: "https://ankitdeshpande.github.io/", description: "Tech stack listed on the deployed site" },
     ],
   },
   {
     name: "MySQL",
-    category: "Database",
-    proficiency: "Advanced",
-    years: 4,
-    description: "InnoDB internals, query optimization, replication, GTID, backup",
+    category: "Data",
+    level: "90%",
+    description: "Relational database used across the Java-backed projects.",
     evidence: [
-      { type: "project", title: "Fusion Wear: MySQL 8", url: "/projects/fusion-wear", description: "CTEs, window functions, JSON columns for product attributes" },
-      { type: "project", title: "Wheel Estate: MySQL", url: "/projects/wheel-estate", description: "Transaction isolation tuning for booking conflicts" },
+      { title: "Book My Bus", url: "/projects/book-my-bus", description: "Booking data and ticket history" },
+      { title: "Wheel Estate", url: "/projects/wheel-estate", description: "Vehicle inventory and reservations" },
+      { title: "SkyWay Finder", url: "/projects/skyway-finder", description: "Flights, users, and reservations" },
+    ],
+  },
+  {
+    name: "Git",
+    category: "Tools & workflow",
+    level: "70%",
+    description: "Version control used throughout the portfolio projects.",
+    evidence: [
+      { title: "GitHub profile", url: "https://github.com/AnkitDeshpande", description: "Public project repositories" },
+    ],
+  },
+  {
+    name: "Maven",
+    category: "Tools & workflow",
+    description: "Build tool listed in the original portfolio stack.",
+    evidence: [
+      { title: "Original portfolio stack", url: "https://ankitdeshpande.github.io/", description: "Backend tooling on the deployed site" },
+    ],
+  },
+  {
+    name: "GitHub",
+    category: "Tools & workflow",
+    description: "Source hosting and collaboration for the listed repositories.",
+    evidence: [
+      { title: "GitHub profile", url: "https://github.com/AnkitDeshpande", description: "Public repositories and contribution history" },
     ],
   },
   {
     name: "AWS",
-    category: "Infrastructure",
-    proficiency: "Advanced",
-    years: 2,
-    description: "EC2, RDS, ElastiCache, S3, CloudFront, IAM, VPC, CloudWatch",
+    category: "Tools & workflow",
+    description: "Platform listed in the original portfolio tech stack.",
     evidence: [
-      { type: "project", title: "Book My Bus: Production on AWS", url: "/projects/book-my-bus", description: "Multi-AZ RDS, ElastiCache cluster, ALB, ASG" },
-      { type: "project", title: "Portfolio: Hosted on Vercel + AWS S3", url: "/", description: "Edge functions, image optimization, CDN" },
-      { type: "certification", title: "AWS Cloud Practitioner", url: "https://aws.amazon.com/certification", description: "Core services, security, billing" },
+      { title: "Original portfolio stack", url: "https://ankitdeshpande.github.io/", description: "Tech stack on the deployed site" },
     ],
   },
   {
     name: "Docker",
-    category: "Infrastructure",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Multi-stage builds, compose, networking, volumes, security",
+    category: "Tools & workflow",
+    description: "Container tooling listed in the original portfolio tech stack.",
     evidence: [
-      { type: "project", title: "Book My Bus: Containerized microservices", url: "/projects/book-my-bus", description: "Distroless images, health checks, resource limits" },
-      { type: "project", title: "E-Basket: Docker Compose dev env", url: "/projects/e-basket", description: "Hot reload, shared volumes, service dependencies" },
+      { title: "Original portfolio stack", url: "https://ankitdeshpande.github.io/", description: "Tech stack on the deployed site" },
     ],
   },
   {
-    name: "Kubernetes",
-    category: "Infrastructure",
-    proficiency: "Intermediate",
-    years: 1,
-    description: "Deployments, Services, Ingress, ConfigMaps, Secrets, HPA",
+    name: "Communication",
+    category: "Fundamentals",
+    level: "95%",
+    description: "Strength listed in the original portfolio.",
     evidence: [
-      { type: "project", title: "Book My Bus: K8s migration (WIP)", url: "/projects/book-my-bus", description: "Helm charts, ArgoCD, Prometheus Operator" },
-      { type: "certification", title: "CKA Preparation", url: "https://training.linuxfoundation.org", description: "Cluster admin, troubleshooting, security" },
+      { title: "Original portfolio", url: "https://ankitdeshpande.github.io/", description: "Skill ratings on the deployed site" },
     ],
   },
   {
-    name: "Git & CI/CD",
-    category: "Tooling",
-    proficiency: "Expert",
-    years: 5,
-    description: "Git workflows, GitHub Actions, GitLab CI, trunk-based development",
+    name: "Team collaboration",
+    category: "Fundamentals",
+    level: "85%",
+    description: "Strength demonstrated by the five-person E-Basket project.",
     evidence: [
-      { type: "project", title: "All Projects: GitHub Actions pipelines", description: "Matrix builds, dependency caching, security scanning, deploy" },
+      { title: "E-Basket", url: "/projects/e-basket", description: "Collaborative project built by a team of five" },
     ],
   },
   {
-    name: "Observability",
-    category: "Practice",
-    proficiency: "Advanced",
-    years: 2,
-    description: "Prometheus, Grafana, OpenTelemetry, distributed tracing, alerting",
+    name: "DSA",
+    category: "Fundamentals",
+    level: "80%",
+    description: "Data structures and algorithms practice listed in the original portfolio.",
     evidence: [
-      { type: "project", title: "Book My Bus: Full observability stack", url: "/projects/book-my-bus", description: "RED metrics, exemplars, correlation IDs, SLO dashboards" },
-    ],
-  },
-  {
-    name: "System Design",
-    category: "Practice",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Scalability, reliability, consistency, domain modeling, trade-offs",
-    evidence: [
-      { type: "project", title: "Book My Bus: Architecture", url: "/projects/book-my-bus", description: "Modular monolith to microservices migration path" },
-      { type: "project", title: "E-Basket: Real-time auction system", url: "/projects/e-basket", description: "Event-driven, eventual consistency, idempotency" },
-      { type: "talk", title: "System Design Interview Patterns", url: "https://youtube.com/@ankitdeshpande", description: "Load balancer, cache, queue, database scaling" },
-    ],
-  },
-  {
-    name: "Testing",
-    category: "Practice",
-    proficiency: "Advanced",
-    years: 3,
-    description: "Unit, integration, contract, e2e, property-based, mutation testing",
-    evidence: [
-      { type: "project", title: "Book My Bus: Test pyramid", url: "/projects/book-my-bus", description: "JUnit 5, Testcontainers, MockMvc, RestAssured, Playwright" },
-    ],
-  },
-  {
-    name: "API Design",
-    category: "Practice",
-    proficiency: "Advanced",
-    years: 3,
-    description: "REST, GraphQL, gRPC, OpenAPI, versioning, backwards compatibility",
-    evidence: [
-      { type: "project", title: "Book My Bus: API contracts", url: "/projects/book-my-bus", description: "OpenAPI 3.1, semantic versioning, deprecation policy" },
-      { type: "project", title: "E-Basket: Real-time + REST hybrid", url: "/projects/e-basket", description: "Socket.io events + REST for mutations" },
+      { title: "LeetCode profile", url: "https://leetcode.com/AnkitDeshpande/", description: "Problem-solving history" },
     ],
   },
 ];
@@ -193,7 +173,7 @@ export function getSkillsByCategory(): Record<string, Skill[]> {
 }
 
 export function getSkillCategories(): string[] {
-  return [...new Set(skills.map((s) => s.category))].sort();
+  return [...categoryOrder];
 }
 
 export function getSkill(name: string): Skill | undefined {

@@ -1,12 +1,12 @@
 export const siteConfig = {
   name: "Ankit Deshpande",
-  role: "Software Engineer",
-  title: "Backend Engineer",
+  role: "Java Backend Developer",
+  title: "Java Backend Developer",
   description:
-    "Ankit Deshpande is a software engineer building reliable backends, sharp interfaces, and products that hold up under real traffic.",
+    "Ankit Deshpande is a Java backend developer who builds Spring and Spring Boot services, booking systems, e-commerce applications, and clean web interfaces.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ankitdeshpande.vercel.app",
   email: "ankitdeshpande1998@gmail.com",
-  location: "Bengaluru, India",
+  location: "Pune, Maharashtra, India",
   resumeUrl: "/Ankit-Deshpande-Resume.pdf",
 } as const;
 

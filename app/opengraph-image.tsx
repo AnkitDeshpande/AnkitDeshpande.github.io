@@ -47,10 +47,10 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: "900px" }}>
           <div style={{ display: "flex", fontSize: "78px", lineHeight: 1.02, letterSpacing: "-3px", fontWeight: 700 }}>
-            Systems that stay calm under pressure.
+            I build clear, reliable software.
           </div>
           <div style={{ display: "flex", marginTop: "28px", fontSize: "28px", color: "#a2a9af" }}>
-            Java · Spring Boot · Cloud-native architecture
+            Java 17 · Spring Boot · Hibernate · MySQL
           </div>
         </div>
 

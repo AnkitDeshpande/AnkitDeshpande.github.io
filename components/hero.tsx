@@ -12,15 +12,15 @@ export function Hero() {
           <Marker label="01" />
         </div>
         <div className="hero-text">
-          <p className="label hero-eyebrow">Software engineer · Bengaluru, India</p>
+          <p className="label hero-eyebrow">Java backend developer · Pune, India</p>
           <h1 id="hero-title" className="hero-title">
-            I build systems that stay calm under pressure.
+            I build clear, reliable software.
           </h1>
           <p className="hero-tagline">
-            Java, Spring Boot, and cloud-native architecture — with an eye for the interface people actually touch.
+            Java 17, Spring Boot, Hibernate, and MySQL — with working projects across booking, rental, and e-commerce.
           </p>
           <p className="hero-description">
-            I’m Ankit Deshpande. I turn messy requirements into reliable services, clear case studies, and products that hold up in production.
+            I’m Ankit Deshpande. I’ve built reservation portals, storefronts, and a desktop game. Explore seven projects with the problem, the solution, and the code behind each one.
           </p>
           <div className="hero-actions">
             <Link href="#work" className="btn btn-primary btn-with-icon">
@@ -28,7 +28,7 @@ export function Hero() {
               <span className="btn-icon"><ArrowDown /></span>
             </Link>
             <a className="btn btn-secondary" href={siteConfig.resumeUrl} aria-label="Download resume (PDF)">
-              Download résumé
+              Resume
             </a>
           </div>
           <div className="hero-social">
@@ -69,20 +69,25 @@ export function Hero() {
         </svg>
         <div className="hero-photo">
           <Image
-            src="/images/profile/ankit-desktop.png"
+            src="/images/profile/ankit-mobile.png"
             alt=""
             fill
             sizes="(min-width: 60rem) 15rem, 0px"
+            quality={95}
             priority
           />
         </div>
       </div>
 
       <div className="hero-mobile-portrait">
-        <picture>
-          <source media="(max-width: 47.99rem)" srcSet="/images/profile/ankit-mobile.png" />
-          <img src="/images/profile/ankit-desktop.png" alt="Ankit Deshpande" />
-        </picture>
+        <Image
+          src="/images/profile/ankit-mobile.png"
+          alt="Ankit Deshpande"
+          fill
+          sizes="(max-width: 47.99rem) 19rem, 19rem"
+          quality={95}
+          priority
+        />
         <span className="portrait-watermark" aria-hidden="true">Ankit Deshpande</span>
         <span className="portrait-corner" aria-hidden="true"><ArrowUpRight /></span>
       </div>

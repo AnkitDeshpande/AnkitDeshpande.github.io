@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, GraduationCap, MapPin } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
+import { ExperienceTimeline } from "@/components/experience-timeline";
 import { SectionHeader } from "@/components/section-header";
 import { experience } from "@/lib/experience";
 import { siteConfig } from "@/lib/site";
@@ -18,8 +19,8 @@ export default function AboutPage() {
           id="about-page-title"
           marker="03"
           eyebrow="Full journey"
-          title="From diploma to distributed systems."
-          description="A factual timeline of the roles, training, and projects that shaped how I engineer software."
+          title="From diploma to Java backend work."
+          description="A factual timeline of the roles, training, and education listed on the original portfolio."
           action={
             <Link href="/#about" className="section-action">
               Back to home
@@ -30,35 +31,14 @@ export default function AboutPage() {
 
         <div className="about-page-intro prose">
           <p>
-            I started with C and PHP in a small IT diploma program, spent three years in a full-stack engineering bootcamp, then moved into professional backend work with Java and Spring Boot. The constant has been liking hard problems more than easy answers.
+            I started with a diploma in Information Technology, moved through full-stack web development training at Masai School, and then worked as a software engineer with Agile Soft Systems. The constant has been liking hard problems more than easy answers.
           </p>
           <p>
-            I’m currently based in {siteConfig.location} and open to remote engineering roles and architecture consulting.
+            I’m based in {siteConfig.location}. The projects on this site cover booking systems, storefronts, e-commerce, and a desktop game.
           </p>
         </div>
 
-        <div className="timeline timeline-full">
-          {experience.map((item) => (
-            <article className="timeline-item" key={`${item.company}-${item.period}`}>
-              <span className="timeline-year">{item.period}</span>
-              <div className="timeline-body">
-                <h2 className="timeline-role">{item.role}</h2>
-                <p className="timeline-place">
-                  {item.type === "work" ? <Briefcase /> : <GraduationCap />}
-                  {item.company} · <MapPin /> {item.location}
-                </p>
-                <ul className="timeline-detail">
-                  {item.description.map((line) => <li key={line}>{line}</li>)}
-                </ul>
-                <div className="timeline-tech">
-                  {item.technologies.map((tech) => (
-                    <span className="tag" key={tech}>{tech}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ExperienceTimeline items={experience} className="timeline-full" />
       </section>
     </div>
   );

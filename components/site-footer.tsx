@@ -27,7 +27,7 @@ export function SiteFooter() {
           <span aria-hidden="true">/</span>
           <Link href="/terms">Terms</Link>
           <span aria-hidden="true">/</span>
-          <a href={siteConfig.resumeUrl}>Résumé</a>
+          <a href={siteConfig.resumeUrl}>Resume</a>
         </div>
       </div>
     </footer>
