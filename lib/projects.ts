@@ -27,14 +27,14 @@ export const projects: Project[] = [
   {
     slug: "animevibe-web",
     title: "AnimeVibe (Web)",
-    category: "Under construction",
-    summary: "Under construction: Next.js anime streaming app with multi-server playback, subtitles, and a responsive player.",
+    category: "Anime streaming",
+    summary: "Next.js anime streaming app with multi-server playback, subtitles, and a responsive player.",
     description:
-      "Under construction — anime streaming web application being built with Next.js, featuring multi-server video switching, subtitle support, and a responsive playback UI.",
+      "Anime streaming web application built with Next.js, featuring multi-server video switching, subtitle support, and a responsive playback UI.",
     problem:
       "Viewers need one place to browse episodes, switch between video servers, toggle subtitles, and keep playback usable across screen sizes.",
     solution:
-      "Building a Next.js streaming interface with multi-server switching, subtitle support, and a playback layout that adapts from desktop to mobile.",
+      "Built a Next.js streaming interface with multi-server switching, subtitle support, and a playback layout that adapts from desktop to mobile.",
     role: "Developer",
     team: "Individual project",
     tech: [
@@ -42,13 +42,13 @@ export const projects: Project[] = [
       { category: "Playback", items: ["Multi-server switching", "Subtitles"] },
     ],
     challenges: [
-      "Iterating on playback while the app is still under construction.",
+      "Coordinating episode metadata, subtitles, and playback state.",
       "Keeping playback controls comfortable on small screens.",
       "Switching servers without interrupting the viewing flow.",
     ],
     outcomes: [
-      "Work in progress: responsive player with subtitle support.",
-      "Current build published on Vercel.",
+      "Shipped a responsive player with subtitle support.",
+      "Published the web app on Vercel.",
     ],
     links: {
       live: "https://animevibe.vercel.app/",
