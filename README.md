@@ -1,6 +1,6 @@
 # Ankit Deshpande — Portfolio
 
-A one-page Next.js portfolio for Ankit Deshpande, built around a glassy light/dark interface, an orange accent, marker tiles, and evidence-backed case studies. The visual direction is inspired by [dilum.dev](https://dilum.dev/), with original content, seven real projects, and a responsive single-page flow.
+A one-page Next.js portfolio for Ankit Deshpande, built around a glassy light/dark interface, an orange accent, marker tiles, and evidence-backed case studies. The visual direction is inspired by [dilum.dev](https://dilum.dev/), with original content, eleven real projects, a coming-soon card, and a responsive single-page flow.
 
 **Canonical site:** https://ankitdeshpande.vercel.app  
 **Source:** https://github.com/AnkitDeshpande/AnkitDeshpande.github.io
@@ -10,7 +10,7 @@ A one-page Next.js portfolio for Ankit Deshpande, built around a glassy light/da
 ## What is included
 
 - Single-page home route `/` with sticky pill navigation, hero, work, about, stack, and contact sections
-- Seven real project case study routes under `/projects/[slug]`
+- Eleven real project case study routes under `/projects/[slug]`
 - Deep-link pages at `/about` and `/projects`
 - Light/dark theme with a no-flash inline theme script
 - Responsive mobile dock and desktop header navigation
@@ -18,7 +18,7 @@ A one-page Next.js portfolio for Ankit Deshpande, built around a glassy light/da
 - Live GitHub and LeetCode figures through a cached `/api/stats` endpoint with skeletons and retry
 - SEO metadata, Open Graph image, robots, and sitemap
 - Privacy policy and terms of service pages
-- Resume PDF at `/Ankit-Deshpande-Resume.pdf`
+- Downloadable resume PDF at `/Ankit-Deshpande-Resume.pdf`
 
 ---
 
@@ -74,7 +74,7 @@ CONTACT_TO_EMAIL=ankitdeshpande1998@gmail.com
 ```text
 app/
 ├── api/contact/route.ts       # Validated contact endpoint
-├── projects/[slug]/page.tsx   # Seven generated case study pages
+├── projects/[slug]/page.tsx   # Eleven generated case study pages
 ├── about/, projects/          # Deep-link pages
 ├── privacy/, terms/           # Legal pages
 ├── globals.css                # Reference-derived design system

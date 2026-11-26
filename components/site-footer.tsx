@@ -30,7 +30,13 @@ export function SiteFooter() {
           <span aria-hidden="true">/</span>
           <Link href="/terms">Terms</Link>
           <span aria-hidden="true">/</span>
-          <a href={siteConfig.resumeUrl}>Resume</a>
+          <a
+            href={siteConfig.resumeUrl}
+            download="Ankit-Deshpande-Resume.pdf"
+            aria-label="Download Ankit Deshpande's resume (PDF)"
+          >
+            Resume
+          </a>
         </div>
       </div>
     </footer>

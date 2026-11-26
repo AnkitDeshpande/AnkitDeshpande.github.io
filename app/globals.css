@@ -509,6 +509,35 @@ input, textarea { font: inherit; }
   transition: transform 0.5s;
 }
 .card:hover .card-media img { transform: scale(1.04); }
+.card-media-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--surface-muted);
+  background-image:
+    radial-gradient(circle at 30% 25%, var(--accent-glow), transparent 42%),
+    repeating-linear-gradient(135deg, transparent 0 0.75rem, var(--line) 0.75rem 0.8125rem);
+}
+.card-media-fallback span {
+  color: var(--heading);
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 8vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+.card-placeholder {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+.card-placeholder .card-media-fallback {
+  background-image: radial-gradient(circle at 50% 40%, var(--accent-glow), transparent 55%);
+}
+.card-placeholder .card-media-fallback span {
+  color: var(--accent);
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+}
 .card-body {
   flex-direction: column;
   flex: 1;

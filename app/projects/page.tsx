@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeader } from "@/components/section-header";
-import { projects } from "@/lib/projects";
+import { portfolioProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -18,7 +18,7 @@ export default function ProjectsPage() {
           id="projects-title"
           marker="02"
           eyebrow="Project archive"
-          title="Every case study, in one place."
+          title="Case studies and what’s next, in one place."
           description="Real problems, concrete trade-offs, and the code behind each outcome."
           action={
             <Link href="/#work" className="section-action">
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
           }
         />
         <div className="grid-auto">
-          {projects.map((project, index) => (
+          {portfolioProjects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>

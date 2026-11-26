@@ -86,9 +86,17 @@ export function StackSection() {
                 })}
               </div>
               <div className="skill-group-evidence">
-                {categorySkills.flatMap((skill) => skill.evidence).slice(0, 2).map((evidence) => (
-                  <EvidenceLink key={`${evidence.title}-${evidence.url ?? ""}`} evidence={evidence} />
-                ))}
+                {categorySkills
+                  .flatMap((skill, skillIndex) =>
+                    skill.evidence.map((evidence, evidenceIndex) => ({
+                      evidence,
+                      key: `${category}-${skillIndex}-${skill.name}-${evidenceIndex}-${evidence.title}-${evidence.url ?? ""}`,
+                    })),
+                  )
+                  .slice(0, 2)
+                  .map(({ evidence, key }) => (
+                    <EvidenceLink key={key} evidence={evidence} />
+                  ))}
               </div>
             </article>
           );

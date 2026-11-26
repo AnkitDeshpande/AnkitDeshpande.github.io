@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     openGraph: {
       title: `${project.title} — Case Study`,
       description: project.summary,
-      images: [{ url: project.images.hero }],
+      ...(project.images.hero ? { images: [{ url: project.images.hero }] } : {}),
     },
   };
 }
@@ -85,17 +85,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </header>
 
-        <figure className="case-figure">
-          <Image
-            src={project.images.hero}
-            alt={`${project.title} themed illustration`}
-            width={1600}
-            height={900}
-            sizes="(max-width: 72rem) 100vw, 72rem"
-            priority
-          />
-          <figcaption className="label">Domain-themed illustration · not a product screenshot</figcaption>
-        </figure>
+        {project.images.hero ? (
+          <figure className="case-figure">
+            <Image
+              src={project.images.hero}
+              alt={`${project.title} project image`}
+              width={1600}
+              height={900}
+              sizes="(max-width: 72rem) 100vw, 72rem"
+              priority
+            />
+            <figcaption className="label">Project preview</figcaption>
+          </figure>
+        ) : null}
 
         <div className="case-grid">
           <div className="case-main prose">

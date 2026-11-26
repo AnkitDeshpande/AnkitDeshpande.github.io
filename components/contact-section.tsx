@@ -58,7 +58,12 @@ export function ContactSection() {
             <span className="round-btn"><Icon /></span>
           </a>
         ))}
-        <a className="pill-link" href={siteConfig.resumeUrl}>
+        <a
+          className="pill-link"
+          href={siteConfig.resumeUrl}
+          download="Ankit-Deshpande-Resume.pdf"
+          aria-label="Download Ankit Deshpande's resume (PDF)"
+        >
           Resume
           <span className="round-btn"><ArrowUpRight /></span>
         </a>

@@ -78,7 +78,12 @@ export function SiteHeader() {
             <a className="social-link header-social" href={socialLinks.email} aria-label="Email Ankit" {...externalLinkProps(socialLinks.email)}>
               <Mail />
             </a>
-            <a className="btn btn-primary header-resume" href={siteConfig.resumeUrl} aria-label="Download resume (PDF)">
+            <a
+              className="btn btn-primary header-resume"
+              href={siteConfig.resumeUrl}
+              download="Ankit-Deshpande-Resume.pdf"
+              aria-label="Download Ankit Deshpande's resume (PDF)"
+            >
               Resume
             </a>
             <button

@@ -30,8 +30,8 @@ export const skills: Skill[] = [
     level: "90%",
     description: "Semantic markup for storefronts, booking portals, and console-adjacent interfaces.",
     evidence: [
-      { title: "Retro Walk", url: "/projects/retro-walk", description: "Six-day fashion storefront" },
-      { title: "Fusion Wear", url: "/projects/fusion-wear", description: "E-commerce site with user and admin flows" },
+      { title: "AnimeVibe (Web)", url: "/projects/animevibe-web", description: "Responsive anime streaming interface" },
+      { title: "MangaVibe (Web)", url: "/projects/mangavibe-web", description: "Supabase-backed manga reader UI" },
     ],
   },
   {
@@ -41,7 +41,7 @@ export const skills: Skill[] = [
     level: "90%",
     description: "Responsive layouts and interface styling that hold up on small and large screens.",
     evidence: [
-      { title: "E-Basket", url: "/projects/e-basket", description: "Marketplace clone built with a team" },
+      { title: "E-Basket", url: "/projects/e-basket", description: "Team-built e-commerce platform" },
       { title: "Book My Bus", url: "/projects/book-my-bus", description: "Booking portal interface" },
     ],
   },
@@ -52,8 +52,8 @@ export const skills: Skill[] = [
     level: "75%",
     description: "Client-side behaviour for carts, sorting, validation, and interactive forms.",
     evidence: [
-      { title: "Retro Walk", url: "/projects/retro-walk", description: "Cart updates and coupon discounts" },
-      { title: "E-Basket", url: "/projects/e-basket", description: "Login, price sorting, and cart flow" },
+      { title: "Fast React Pizza", url: "/projects/fast-react-pizza", description: "Dynamic cart and ordering UI" },
+      { title: "E-Basket", url: "/projects/e-basket", description: "Catalog and cart workflows" },
     ],
   },
   {
@@ -85,11 +85,10 @@ export const skills: Skill[] = [
     category: "Backend",
     icon: "java",
     level: "90%",
-    description: "Primary language across the backend projects, console tools, and desktop game.",
+    description: "Primary language across booking systems, console tools, and full-stack web apps.",
     evidence: [
       { title: "Book My Bus", url: "/projects/book-my-bus", description: "Bus reservation portal" },
       { title: "SkyWay Finder", url: "/projects/skyway-finder", description: "Flight booking system" },
-      { title: "Snake and Apple", url: "/projects/snake-and-apple", description: "Desktop arcade game" },
     ],
   },
   {
@@ -109,7 +108,6 @@ export const skills: Skill[] = [
     level: "80%",
     description: "Object-relational mapping used with MySQL for persistence-heavy features.",
     evidence: [
-      { title: "Wheel Estate", url: "/projects/wheel-estate", description: "Car rental system" },
       { title: "SkyWay Finder", url: "/projects/skyway-finder", description: "Flight booking system" },
     ],
   },
@@ -130,7 +128,6 @@ export const skills: Skill[] = [
     description: "Relational database for bookings, inventory, users, and reservation history.",
     evidence: [
       { title: "Book My Bus", url: "/projects/book-my-bus", description: "Booking data and ticket history" },
-      { title: "Wheel Estate", url: "/projects/wheel-estate", description: "Vehicle inventory and reservations" },
       { title: "SkyWay Finder", url: "/projects/skyway-finder", description: "Flights, users, and reservations" },
     ],
   },

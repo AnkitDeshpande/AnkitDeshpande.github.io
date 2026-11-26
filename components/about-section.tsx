@@ -3,10 +3,11 @@ import { ArrowUpRight } from "@/components/icons";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { SectionHeader } from "@/components/section-header";
 import { education, workExperience } from "@/lib/experience";
+import { projects } from "@/lib/projects";
 import { externalLinkProps, siteConfig, socialLinks } from "@/lib/site";
 
 const stats = [
-  { value: "07", label: "Real projects" },
+  { value: String(projects.length), label: "Real projects" },
   { value: "1200+", label: "Coding hours" },
   { value: "06", label: "Skill areas" },
 ];
@@ -28,7 +29,7 @@ export function AboutSection() {
             I’m a Java backend developer based in {siteConfig.location}. My work centers on Spring, Spring Boot, Hibernate, and MySQL, and I also build the HTML, CSS, and JavaScript interfaces that go with it.
           </p>
           <p>
-            Across this work I’ve handled booking flows, cart updates, authentication, session validation, payments, and console and desktop interfaces.
+            Across this work I’ve handled booking flows, cart updates, authentication, session validation, payments, console tools, and web interfaces.
           </p>
           <p>
             I’ve worked in teams and on individual projects, and I keep practicing data structures and algorithms on LeetCode.
@@ -44,7 +45,12 @@ export function AboutSection() {
           </div>
 
           <div className="about-actions">
-            <a className="btn btn-primary btn-with-icon" href={siteConfig.resumeUrl} aria-label="Download resume (PDF)">
+            <a
+              className="btn btn-primary btn-with-icon"
+              href={siteConfig.resumeUrl}
+              download="Ankit-Deshpande-Resume.pdf"
+              aria-label="Download Ankit Deshpande's resume (PDF)"
+            >
               Resume
               <span className="btn-icon"><ArrowUpRight /></span>
             </a>

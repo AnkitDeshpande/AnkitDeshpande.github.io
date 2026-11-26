@@ -34,7 +34,7 @@ export default function AboutPage() {
             I started with a diploma in Information Technology, moved through full-stack web development training at Masai School, and then worked as a software engineer with Agile Soft Systems. The constant has been liking hard problems more than easy answers.
           </p>
           <p>
-            I’m based in {siteConfig.location}. The projects on this site cover booking systems, storefronts, e-commerce, and a desktop game.
+            I’m based in {siteConfig.location}. The projects on this site cover streaming apps, booking systems, storefronts, e-commerce, and AI utilities.
           </p>
         </div>
 

@@ -20,14 +20,19 @@ export function Hero() {
             I make Java, Spring, and MySQL play nicely, so the apps don’t have to be the interesting part of anyone’s day.
           </p>
           <p className="hero-description">
-            I’m Ankit Deshpande, a backend developer based in Pune. I like turning messy requirements into software that behaves — booking flows, carts, reservations, and the occasional desktop game. Open a case study and see how it’s put together.
+            I’m Ankit Deshpande, a backend developer based in Pune. I like turning messy requirements into software that behaves — booking flows, carts, reservations, and the occasional streaming app. Open a case study and see how it’s put together.
           </p>
           <div className="hero-actions">
             <Link href="#work" className="btn btn-primary btn-with-icon">
               View my work
               <span className="btn-icon"><ArrowDown /></span>
             </Link>
-            <a className="btn btn-secondary" href={siteConfig.resumeUrl} aria-label="Download resume (PDF)">
+            <a
+              className="btn btn-secondary"
+              href={siteConfig.resumeUrl}
+              download="Ankit-Deshpande-Resume.pdf"
+              aria-label="Download Ankit Deshpande's resume (PDF)"
+            >
               Resume
             </a>
           </div>
