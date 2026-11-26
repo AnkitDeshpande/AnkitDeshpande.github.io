@@ -2,17 +2,14 @@
 node_modules/
 
 # Build output
+.next/
 dist/
 dist-ssr/
-
-# Vite cache
-.vite/
 
 # TypeScript build info
 *.tsbuildinfo
 
 # Lock files (commit only the one matching your package manager)
-# Uncomment the ones you don't use:
 # package-lock.json
 # yarn.lock
 # pnpm-lock.yaml
@@ -20,8 +17,8 @@ dist-ssr/
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Editor
 .vscode/
@@ -33,7 +30,7 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 
-# Claude Code internals
+# Agent internals
 .claude/
 
 # Logs
