@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Youtube } from "@/components/icons";
+import { Github, LeetCode, Linkedin, Youtube } from "@/components/icons";
 import { externalLinkProps, siteConfig, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
@@ -16,6 +16,9 @@ export function SiteFooter() {
           </a>
           <a className="social-link" href={socialLinks.linkedin} aria-label="LinkedIn profile" {...externalLinkProps(socialLinks.linkedin)}>
             <Linkedin />
+          </a>
+          <a className="social-link" href={socialLinks.leetcode} aria-label="LeetCode profile" {...externalLinkProps(socialLinks.leetcode)}>
+            <LeetCode />
           </a>
           <a className="social-link" href={socialLinks.youtube} aria-label="YouTube channel" {...externalLinkProps(socialLinks.youtube)}>
             <Youtube />

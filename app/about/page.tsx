@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { SectionHeader } from "@/components/section-header";
-import { experience } from "@/lib/experience";
+import { education, workExperience } from "@/lib/experience";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `The full experience and education timeline for ${siteConfig.name}.`,
+  description: `The work experience and education behind ${siteConfig.name}.`,
 };
 
 export default function AboutPage() {
@@ -18,9 +18,9 @@ export default function AboutPage() {
         <SectionHeader
           id="about-page-title"
           marker="03"
-          eyebrow="Full journey"
+          eyebrow="My journey"
           title="From diploma to Java backend work."
-          description="A factual timeline of the roles, training, and education listed on the original portfolio."
+          description="A factual timeline of the roles, training, and education behind this work."
           action={
             <Link href="/#about" className="section-action">
               Back to home
@@ -38,7 +38,25 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <ExperienceTimeline items={experience} className="timeline-full" />
+        <div className="about-page-timelines">
+          <section className="timeline-group" aria-labelledby="work-experience-title">
+            <h3 className="timeline-group-title" id="work-experience-title">Work experience</h3>
+            <ExperienceTimeline
+              items={workExperience}
+              className="timeline-full"
+              label="Work experience"
+            />
+          </section>
+
+          <section className="timeline-group" aria-labelledby="education-title">
+            <h3 className="timeline-group-title" id="education-title">Education</h3>
+            <ExperienceTimeline
+              items={education}
+              className="timeline-full"
+              label="Education"
+            />
+          </section>
+        </div>
       </section>
     </div>
   );

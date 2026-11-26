@@ -4,16 +4,21 @@ import type { ExperienceItem } from "@/lib/experience";
 interface ExperienceTimelineProps {
   items: ExperienceItem[];
   className?: string;
+  label?: string;
 }
 
-export function ExperienceTimeline({ items, className = "" }: ExperienceTimelineProps) {
+export function ExperienceTimeline({
+  items,
+  className = "",
+  label = "Experience timeline",
+}: ExperienceTimelineProps) {
   return (
-    <div className={`timeline ${className}`.trim()} aria-label="Experience and education timeline">
+    <div className={`timeline ${className}`.trim()} role="group" aria-label={label}>
       {items.map((item) => (
         <article className="timeline-item" key={`${item.company}-${item.period}`}>
           <span className="timeline-year">{item.period}</span>
           <div className="timeline-body">
-            <h3 className="timeline-role">{item.role}</h3>
+            <h4 className="timeline-role">{item.role}</h4>
             <p className="timeline-place">
               {item.type === "work" ? <Briefcase /> : <GraduationCap />}
               {item.company}

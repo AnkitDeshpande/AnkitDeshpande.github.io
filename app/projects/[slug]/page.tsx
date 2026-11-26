@@ -88,13 +88,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <figure className="case-figure">
           <Image
             src={project.images.hero}
-            alt={`Technology-themed visual for ${project.title}`}
+            alt={`${project.title} themed illustration`}
             width={1600}
             height={900}
             sizes="(max-width: 72rem) 100vw, 72rem"
             priority
           />
-          <figcaption className="label">Technology-themed visual · not a product screenshot</figcaption>
+          <figcaption className="label">Domain-themed illustration · not a product screenshot</figcaption>
         </figure>
 
         <div className="case-grid">

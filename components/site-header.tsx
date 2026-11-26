@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Github, Linkedin, Mail, Moon, Sun } from "@/components/icons";
+import { Github, LeetCode, Linkedin, Mail, Moon, Sun } from "@/components/icons";
 import { useActiveSection } from "@/components/useActiveSection";
 import { navItems, siteConfig, socialLinks, externalLinkProps } from "@/lib/site";
 
@@ -66,6 +66,14 @@ export function SiteHeader() {
               {...externalLinkProps(socialLinks.linkedin)}
             >
               <Linkedin />
+            </a>
+            <a
+              className="social-link header-social"
+              href={socialLinks.leetcode}
+              aria-label="LeetCode profile"
+              {...externalLinkProps(socialLinks.leetcode)}
+            >
+              <LeetCode />
             </a>
             <a className="social-link header-social" href={socialLinks.email} aria-label="Email Ankit" {...externalLinkProps(socialLinks.email)}>
               <Mail />

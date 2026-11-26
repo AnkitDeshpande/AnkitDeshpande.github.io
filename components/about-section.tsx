@@ -2,13 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { SectionHeader } from "@/components/section-header";
-import { experience } from "@/lib/experience";
+import { education, workExperience } from "@/lib/experience";
 import { externalLinkProps, siteConfig, socialLinks } from "@/lib/site";
 
 const stats = [
   { value: "07", label: "Real projects" },
   { value: "1200+", label: "Coding hours" },
-  { value: "05", label: "Skill areas" },
+  { value: "06", label: "Skill areas" },
 ];
 
 export function AboutSection() {
@@ -28,7 +28,7 @@ export function AboutSection() {
             I’m a Java backend developer based in {siteConfig.location}. My work centers on Spring, Spring Boot, Hibernate, and MySQL, and I also build the HTML, CSS, and JavaScript interfaces that go with it.
           </p>
           <p>
-            Across seven projects I’ve handled booking flows, cart updates, authentication, session validation, payments, and console and desktop interfaces.
+            Across this work I’ve handled booking flows, cart updates, authentication, session validation, payments, and console and desktop interfaces.
           </p>
           <p>
             I’ve worked in teams and on individual projects, and I keep practicing data structures and algorithms on LeetCode.
@@ -55,7 +55,20 @@ export function AboutSection() {
         </div>
 
         <div className="about-timeline">
-          <ExperienceTimeline items={experience.slice(0, 3)} />
+          <div className="timeline-group">
+            <h3 className="timeline-group-title">Work experience</h3>
+            <ExperienceTimeline
+              items={workExperience.slice(0, 2)}
+              label="Recent work experience"
+            />
+          </div>
+          <div className="timeline-group">
+            <h3 className="timeline-group-title">Education</h3>
+            <ExperienceTimeline
+              items={education.slice(0, 2)}
+              label="Education highlights"
+            />
+          </div>
           <Link href="/about" className="section-action timeline-more">
             Full journey
             <span className="round-btn"><ArrowUpRight /></span>

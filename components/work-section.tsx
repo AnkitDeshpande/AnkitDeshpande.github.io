@@ -11,8 +11,8 @@ export function WorkSection() {
         id="work-title"
         marker="02"
         eyebrow="Selected work"
-        title="Seven projects. Clear problems. Working code."
-        description="Booking platforms, storefronts, and a Java game — each case study explains what was built and which technologies were used."
+        title="Work that holds up in real use."
+        description="Booking systems, storefronts, and a Java game — open any case study for the constraint, the fix, and the code behind it."
         action={
           <Link href="/projects" className="section-action">
             All projects

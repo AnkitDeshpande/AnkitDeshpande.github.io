@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "@/components/icons";
+import { ArrowDown, ArrowUpRight, Github, LeetCode, Linkedin, Mail } from "@/components/icons";
 import { Marker } from "@/components/section-header";
 import { externalLinkProps, siteConfig, socialLinks } from "@/lib/site";
 
@@ -17,10 +17,10 @@ export function Hero() {
             I build clear, reliable software.
           </h1>
           <p className="hero-tagline">
-            Java 17, Spring Boot, Hibernate, and MySQL — with working projects across booking, rental, and e-commerce.
+            I make Java, Spring, and MySQL play nicely, so the apps don’t have to be the interesting part of anyone’s day.
           </p>
           <p className="hero-description">
-            I’m Ankit Deshpande. I’ve built reservation portals, storefronts, and a desktop game. Explore seven projects with the problem, the solution, and the code behind each one.
+            I’m Ankit Deshpande, a backend developer based in Pune. I like turning messy requirements into software that behaves — booking flows, carts, reservations, and the occasional desktop game. Open a case study and see how it’s put together.
           </p>
           <div className="hero-actions">
             <Link href="#work" className="btn btn-primary btn-with-icon">
@@ -41,6 +41,11 @@ export function Hero() {
               <li>
                 <a className="social-link" href={socialLinks.linkedin} aria-label="LinkedIn profile" {...externalLinkProps(socialLinks.linkedin)}>
                   <Linkedin />
+                </a>
+              </li>
+              <li>
+                <a className="social-link" href={socialLinks.leetcode} aria-label="LeetCode profile" {...externalLinkProps(socialLinks.leetcode)}>
+                  <LeetCode />
                 </a>
               </li>
               <li>
@@ -69,11 +74,11 @@ export function Hero() {
         </svg>
         <div className="hero-photo">
           <Image
-            src="/images/profile/ankit-mobile.png"
+            src="/images/profile/ankit-profile.jpg"
             alt=""
             fill
             sizes="(min-width: 60rem) 15rem, 0px"
-            quality={95}
+            quality={88}
             priority
           />
         </div>
@@ -81,11 +86,11 @@ export function Hero() {
 
       <div className="hero-mobile-portrait">
         <Image
-          src="/images/profile/ankit-mobile.png"
+          src="/images/profile/ankit-profile.jpg"
           alt="Ankit Deshpande"
           fill
           sizes="(max-width: 47.99rem) 19rem, 19rem"
-          quality={95}
+          quality={88}
           priority
         />
         <span className="portrait-watermark" aria-hidden="true">Ankit Deshpande</span>

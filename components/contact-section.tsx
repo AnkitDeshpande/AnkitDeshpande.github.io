@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Linkedin, Mail, Youtube } from "@/components/icons";
+import { ArrowUpRight, Github, LeetCode, Linkedin, Mail, Youtube } from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
 import { SectionHeader } from "@/components/section-header";
 import { externalLinkProps, siteConfig, socialLinks } from "@/lib/site";
@@ -7,6 +7,7 @@ const channels = [
   { label: "Email", href: socialLinks.email, icon: Mail },
   { label: "LinkedIn", href: socialLinks.linkedin, icon: Linkedin },
   { label: "GitHub", href: socialLinks.github, icon: Github },
+  { label: "LeetCode", href: socialLinks.leetcode, icon: LeetCode },
   { label: "YouTube", href: socialLinks.youtube, icon: Youtube },
 ];
 
@@ -40,8 +41,9 @@ export function ContactSection() {
           <article className="reason contact-location">
             <div className="reason-top">
               <span className="reason-icon" aria-hidden="true">⌖</span>
-              <h3 className="reason-title">Based in {siteConfig.location}</h3>
+              <h3 className="reason-title">Based in Pune</h3>
             </div>
+            <p className="location-line">{siteConfig.location}</p>
             <p>Comfortable with remote collaboration and overlapping time zones. Happy to travel for the right room.</p>
           </article>
         </div>

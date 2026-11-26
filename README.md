@@ -15,6 +15,7 @@ A one-page Next.js portfolio for Ankit Deshpande, built around a glassy light/da
 - Light/dark theme with a no-flash inline theme script
 - Responsive mobile dock and desktop header navigation
 - Accessible contact form with labels, validation, and `role="status"` feedback
+- Live GitHub and LeetCode figures through a cached `/api/stats` endpoint with skeletons and retry
 - SEO metadata, Open Graph image, robots, and sitemap
 - Privacy policy and terms of service pages
 - Resume PDF at `/Ankit-Deshpande-Resume.pdf`
@@ -90,8 +91,11 @@ public/images/                 # Profile photos and project hero images
 ## Professional links
 
 - GitHub: https://github.com/AnkitDeshpande
-- LinkedIn: https://www.linkedin.com/in/ankit-deshpande-54089221b/
+- LinkedIn: https://www.linkedin.com/in/ankit-deshpande/
+- LeetCode: https://leetcode.com/u/Ankitdeshpande/
 - YouTube: https://www.youtube.com/@ankitdeshpande
 - Email: ankitdeshpande1998@gmail.com
+
+A square profile photo suitable for GitHub and LinkedIn is available at `public/images/profile/ankit-avatar.jpg`.
 
 All external links open in a new tab with `noopener noreferrer`.

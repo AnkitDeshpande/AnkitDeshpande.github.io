@@ -12,7 +12,8 @@ export const siteConfig = {
 
 export const socialLinks = {
   github: "https://github.com/AnkitDeshpande",
-  linkedin: "https://www.linkedin.com/in/ankit-deshpande-54089221b/",
+  linkedin: "https://www.linkedin.com/in/ankit-deshpande/",
+  leetcode: "https://leetcode.com/u/Ankitdeshpande/",
   youtube: "https://www.youtube.com/@ankitdeshpande",
   email: "mailto:ankitdeshpande1998@gmail.com",
 } as const;

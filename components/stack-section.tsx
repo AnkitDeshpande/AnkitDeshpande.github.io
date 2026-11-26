@@ -2,11 +2,13 @@ import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import {
   ArrowUpRight,
+  Cloud,
   Database,
   GraduationCap,
   Layers,
   Server,
   Wrench,
+  techIcons,
   type IconProps,
 } from "@/components/icons";
 import { PublicStats } from "@/components/public-stats";
@@ -18,6 +20,7 @@ const categoryIcons: Record<string, ComponentType<IconProps>> = {
   Frontend: Layers,
   Backend: Server,
   Data: Database,
+  "Cloud & services": Cloud,
   "Tools & workflow": Wrench,
   Fundamentals: GraduationCap,
 };
@@ -53,7 +56,7 @@ export function StackSection() {
         marker="04"
         eyebrow="Stack"
         title="Tools I’ve used, tied to real work."
-        description="Grouped by frontend, backend, data, tools, and fundamentals — with project evidence where relevant."
+        description="Grouped by frontend, backend, data, cloud services, tools, and fundamentals — with project evidence where relevant."
       />
 
       <div className="stack-grid">
@@ -71,12 +74,16 @@ export function StackSection() {
                 </div>
               </div>
               <div className="skill-tags">
-                {categorySkills.map((skill) => (
-                  <span className="skill-tag" key={skill.name} title={skill.description}>
-                    {skill.name}
-                    {skill.level ? <span className="skill-years">{skill.level}</span> : null}
-                  </span>
-                ))}
+                {categorySkills.map((skill) => {
+                  const SkillIcon = techIcons[skill.icon] ?? Layers;
+                  return (
+                    <span className="skill-tag" key={skill.name} title={skill.description}>
+                      <SkillIcon className="skill-tag-icon" />
+                      <span className="skill-tag-name">{skill.name}</span>
+                      {skill.level ? <span className="skill-years">{skill.level}</span> : null}
+                    </span>
+                  );
+                })}
               </div>
               <div className="skill-group-evidence">
                 {categorySkills.flatMap((skill) => skill.evidence).slice(0, 2).map((evidence) => (

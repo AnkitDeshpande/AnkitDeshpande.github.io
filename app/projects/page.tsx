@@ -7,7 +7,7 @@ import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Seven full-stack case studies by Ankit Deshpande.",
+  description: "Full-stack case studies by Ankit Deshpande.",
 };
 
 export default function ProjectsPage() {
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
           marker="02"
           eyebrow="Project archive"
           title="Every case study, in one place."
-          description="Seven projects with real problems, concrete trade-offs, and measurable outcomes."
+          description="Real problems, concrete trade-offs, and the code behind each outcome."
           action={
             <Link href="/#work" className="section-action">
               Back to home

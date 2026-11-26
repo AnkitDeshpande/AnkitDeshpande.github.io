@@ -1,20 +1,36 @@
-export const statsCheckedOn = "Nov 2026";
-
-export const githubStats = {
-  username: "AnkitDeshpande",
-  publicRepos: 50,
-  followers: 3,
-  following: 1,
-  profileUrl: "https://github.com/AnkitDeshpande",
+export const statsConfig = {
+  github: {
+    username: "AnkitDeshpande",
+    apiUrl: "https://api.github.com/users/AnkitDeshpande",
+    profileUrl: "https://github.com/AnkitDeshpande",
+  },
+  leetcode: {
+    username: "Ankitdeshpande",
+    endpoints: [
+      "https://leetcode-stats.tashif.codes/ankitdeshpande",
+      "https://leetcode-stats-api.herokuapp.com/Ankitdeshpande",
+    ],
+    profileUrl: "https://leetcode.com/u/Ankitdeshpande/",
+  },
+  revalidateSeconds: 60 * 60,
 } as const;
 
-export const leetcodeStats = {
-  username: "AnkitDeshpande",
-  easy: 119,
-  medium: 135,
-  hard: 40,
-  profileUrl: "https://leetcode.com/AnkitDeshpande/",
-} as const;
+export interface GithubPublicStats {
+  publicRepos: number;
+  followers: number;
+  following: number;
+}
 
-export const totalLeetCodeSolved =
-  leetcodeStats.easy + leetcodeStats.medium + leetcodeStats.hard;
+export interface LeetCodePublicStats {
+  totalSolved: number;
+  easy: number;
+  medium: number;
+  hard: number;
+}
+
+export interface PublicStatsResponse {
+  github: GithubPublicStats | null;
+  leetcode: LeetCodePublicStats | null;
+  fetchedAt: string;
+  errors: string[];
+}

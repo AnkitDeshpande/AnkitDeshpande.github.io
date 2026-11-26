@@ -84,7 +84,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Delivered a working car rental flow with inventory, reservations, and payments.",
-      "Recorded a demo video for the original portfolio.",
+      "Shared a demo video showing the rental flow.",
     ],
     links: {
       github: "https://github.com/AnkitDeshpande/Wheel-Estate",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     tech: [{ category: "Frontend", items: ["HTML", "CSS", "JavaScript"] }],
     challenges: [
       "Keeping cart quantity and displayed price in sync.",
-      "Applying coupon discounts without losing the original product price.",
+      "Applying coupon discounts without changing the product’s base price.",
     ],
     outcomes: [
       "Completed as an individual project in six days.",
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Implemented the core flight booking flow in a console interface.",
-      "Recorded a demo video for the original portfolio.",
+      "Shared a demo video showing the flight booking flow.",
     ],
     links: {
       github: "https://github.com/AnkitDeshpande/SkyWay-Finder",

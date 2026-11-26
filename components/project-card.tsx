@@ -22,7 +22,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       >
         <Image
           src={project.images.hero}
-          alt={`Technology-themed visual for ${project.title}`}
+          alt={`${project.title} themed illustration`}
           fill
           sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 33vw"
           priority={index < 3}
